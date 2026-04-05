@@ -1,26 +1,219 @@
 @import "tailwindcss";
 
+@theme {
+  /* ── Brand Colors (new palette) ──────────────────────── */
+  --color-brand-dark-teal:  #091235;   /* Royal Blue    — darkest base     */
+  --color-brand-deep-teal:  #14202E;   /* Navy Blue     — deep bg          */
+  --color-brand-ocean:      #284257;   /* Midnight Blue — mid tone         */
+  --color-brand-mint:       #88A9C3;   /* Blue Gray     — light accent     */
+  --color-brand-gold:       #EDBF43;   /* Gold          — CTA accent       */
+
+  /* ── Extended Palette ────────────────────────────────── */
+  --color-brand-midnight:   #091235;   /* Royal Blue (alias)               */
+  --color-brand-navy:       #14202E;   /* Navy Blue  (alias)               */
+  --color-brand-platinum:   #88A9C3;   /* Blue Gray  (alias for light)     */
+  --color-brand-amber:      #D4A017;   /* Deeper gold                      */
+  --color-brand-champagne:  #F5E6C8;   /* Warm cream highlight             */
+  --color-brand-indigo:     #284257;   /* Midnight Blue (alias)            */
+  --color-brand-rose-gold:  #C9848A;   /* Subtle warmth                    */
+  --color-brand-emerald:    #10B981;   /* Success state                    */
+
+  /* ── Fonts ───────────────────────────────────────────── */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), Inter, sans-serif;
+
+  /* ── Gradients ───────────────────────────────────────── */
+  --background-image-gradient-hero:
+    linear-gradient(135deg, #091235 0%, #14202E 40%, #284257 100%);
+  --background-image-gradient-hero-radial:
+    radial-gradient(ellipse at 30% 50%, #14202E 0%, #091235 70%);
+  --background-image-gradient-cta:
+    linear-gradient(90deg, #88A9C3 0%, #284257 50%, #14202E 100%);
+  --background-image-gradient-gold:
+    linear-gradient(135deg, #EDBF43 0%, #E0A820 100%);
+  --background-image-gradient-section-light:
+    linear-gradient(180deg, #EEF3F7 0%, #FFFFFF 100%);
+  --background-image-gradient-section-dark:
+    linear-gradient(180deg, #091235 0%, #14202E 100%);
+  --background-image-gradient-card:
+    linear-gradient(145deg, #FFFFFF 0%, #EEF3F7 100%);
+  --background-image-gradient-mint-ocean:
+    linear-gradient(90deg, #88A9C3, #284257);
+  --background-image-gradient-teal-dark:
+    linear-gradient(180deg, #14202E, #091235);
+  --background-image-gradient-overlay:
+    linear-gradient(to right, rgba(9,18,53,0.88), rgba(20,32,46,0.6), transparent);
+  --background-image-gradient-overlay-bottom:
+    linear-gradient(to top, rgba(9,18,53,0.92), transparent);
+
+  /* Premium gradients */
+  --background-image-gradient-midnight:
+    linear-gradient(135deg, #091235 0%, #14202E 50%, #284257 100%);
+  --background-image-gradient-aurora:
+    linear-gradient(135deg, #091235 0%, #14202E 30%, #284257 65%, #88A9C3 100%);
+  --background-image-gradient-champagne:
+    linear-gradient(135deg, #EDBF43 0%, #D4A017 40%, #F5E6C8 100%);
+  --background-image-gradient-royal:
+    linear-gradient(135deg, #091235 0%, #284257 60%, #88A9C3 100%);
+  --background-image-gradient-premium-card:
+    linear-gradient(145deg, rgba(20,32,46,0.95) 0%, rgba(9,18,53,0.98) 100%);
+  --background-image-gradient-gold-shine:
+    linear-gradient(105deg, #D4A017 0%, #EDBF43 40%, #F5E6C8 55%, #EDBF43 70%, #D4A017 100%);
+
+  /* ── Animations ──────────────────────────────────────── */
+  --animate-float:           float 6s ease-in-out infinite;
+  --animate-pulse-glow:      pulse-glow 2s ease-in-out infinite;
+  --animate-gradient-shift:  gradient-shift 8s ease infinite;
+  --animate-shimmer:         shimmer 2.4s linear infinite;
+  --animate-aurora:          aurora-shift 10s ease infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(136,169,195,0.3); }
+  50%       { box-shadow: 0 0 40px rgba(136,169,195,0.6); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes aurora-shift {
+  0%, 100% { background-position: 0% 50%; }
+  33%       { background-position: 50% 0%; }
+  66%       { background-position: 100% 50%; }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-royal-blue:    #091235;
+  --color-navy-blue:     #14202E;
+  --color-midnight-blue: #284257;
+  --color-blue-gray:     #88A9C3;
+  --color-gold:          #EDBF43;
+  --color-amber:         #D4A017;
+  --color-champagne:     #F5E6C8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Gradient text ───────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(90deg, #284257, #88A9C3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Premium shimmer gold text ───────────────────────── */
+.text-premium-gradient {
+  background: linear-gradient(90deg, #EDBF43 0%, #F5E6C8 40%, #D4A017 80%, #EDBF43 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 2.4s linear infinite;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Aurora (blue palette) text ──────────────────────── */
+.text-aurora-gradient {
+  background: linear-gradient(90deg, #88A9C3 0%, #284257 40%, #14202E 70%, #88A9C3 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Glassmorphism card ──────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(136, 169, 195, 0.18);
+}
+
+/* ── Premium glassmorphism (dark luxury) ─────────────── */
+.premium-glass {
+  background: rgba(9, 18, 53, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(136, 169, 195, 0.14);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(136, 169, 195, 0.1);
+}
+
+/* ── Gradient border ─────────────────────────────────── */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: linear-gradient(135deg, #88A9C3, #284257, #EDBF43);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ── Gold shimmer border ─────────────────────────────── */
+.gold-shimmer-border {
+  position: relative;
+  border-radius: inherit;
+}
+.gold-shimmer-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  background: linear-gradient(105deg, #D4A017, #EDBF43, #F5E6C8, #EDBF43, #D4A017);
+  background-size: 300% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  border-radius: inherit;
+  animation: shimmer 2.4s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Dot pattern overlay ─────────────────────────────── */
+.dot-pattern {
+  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ── Neon glow utilities ─────────────────────────────── */
+.neon-glow-mint {
+  box-shadow: 0 0 12px rgba(136, 169, 195, 0.4), 0 0 40px rgba(136, 169, 195, 0.15);
+}
+.neon-glow-gold {
+  box-shadow: 0 0 12px rgba(237, 191, 67, 0.5), 0 0 40px rgba(237, 191, 67, 0.2);
+}
+.neon-glow-indigo {
+  box-shadow: 0 0 12px rgba(40, 66, 87, 0.6), 0 0 40px rgba(136, 169, 195, 0.2);
+}
+
+/* ── Aurora animated background ─────────────────────── */
+.bg-aurora {
+  background: linear-gradient(135deg, #091235, #14202E, #284257, #88A9C3, #091235);
+  background-size: 400% 400%;
+  animation: aurora-shift 10s ease infinite;
+}
+
+/* ── Platinum/blue-gray divider ──────────────────────── */
+.divider-platinum {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #88A9C3, rgba(237,191,67,0.5), #88A9C3, transparent);
+}
+
+/* ── Luxury section backdrop ─────────────────────────── */
+.luxury-section {
+  background: linear-gradient(180deg, #091235 0%, #14202E 50%, #284257 100%);
 }
